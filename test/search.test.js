@@ -48,6 +48,56 @@ const path = require('path');
   }));
   assert.strictEqual(muts, 0, 'DOM idle');
 
+  // ---- TV layout: on-screen keyboard driven by arrow keys ----
+  await page.goto('file://' + path.join(__dirname, 'mock.html') + '?tv#/home');
+  const focusedText = () => page.evaluate(() => document.activeElement.textContent);
+  const kbText = () => page.locator('.jf-kb-text').textContent();
+
+  await page.focus('.jf-search-icon');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(100);
+  assert.match(page.url(), /#\/search\.html$/);
+  assert.ok(await page.locator('.jf-kb').isVisible(), 'keyboard shown');
+  assert.strictEqual(await focusedText(), 'a', 'focus on first letter');
+
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowDown');
+  assert.strictEqual(await focusedText(), 'h');
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowUp');
+  assert.strictEqual(await focusedText(), 'Leerzeichen');
+  await page.keyboard.press('ArrowRight');
+  assert.strictEqual(await focusedText(), '⌫');
+  await page.keyboard.press('ArrowDown');
+  assert.strictEqual(await focusedText(), 'd', 'column kept below wide key');
+
+  // type "nebel" with the D-pad: n=(3,1) e=(1,4) b=(1,1) l=(2,5)
+  const go = async keys => { for (const k of keys) await page.keyboard.press(k); };
+  await go(['ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowLeft', 'Enter']); // n
+  await go(['ArrowUp', 'ArrowUp', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'Enter']); // e
+  await go(['ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'Enter']);               // b
+  await go(['ArrowRight', 'ArrowRight', 'ArrowRight', 'Enter']);            // e
+  await go(['ArrowDown', 'ArrowRight', 'Enter']);                           // l
+  assert.strictEqual(await kbText(), 'nebel');
+  await page.waitForTimeout(500);
+  assert.strictEqual(await page.locator('#results .card').count(), 3);
+  assert.strictEqual(await focusedText(), 'l', 'focus stays on the keyboard');
+
+  await page.keyboard.press('ArrowRight');
+  assert.strictEqual(await focusedText(), 'Nebelküste', 'right edge jumps to results');
+  await page.keyboard.press('ArrowLeft');
+  assert.strictEqual(await focusedText(), 'l', 'left from first result column returns');
+
+  await go(['Backspace', 'Backspace', 'Backspace', 'Backspace', 'Backspace']);
+  await page.waitForTimeout(500);
+  assert.strictEqual(await kbText(), '');
+  assert.match(page.url(), /#\/search/, 'empty query stays on search page (TV)');
+
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(300);
+  assert.match(page.url(), /#\/home$/, 'Back leaves search');
+  assert.ok(await page.locator('.jf-kb').isHidden(), 'keyboard hidden');
+
   assert.deepStrictEqual(errors, []);
   await browser.close();
   console.log('search: all checks passed');

@@ -21,6 +21,8 @@ Dark `#141414` background, red accents, hover zoom on posters, large backdrop wi
 
 `jelflix-search.js` replaces the header magnifier with an expanding search box. Results show while you type; clearing the box returns to the previous page; Escape closes it.
 
+On a TV (Jellyfin's TV layout) an on-screen keyboard opens on the left, like Netflix on a TV: arrow keys / remote D-pad move, OK types, Back closes; right from the keyboard edge jumps into the results, left from the first result column jumps back. `KEYBOARD` at the top of the file: `'tv'` (default), `'always'` or `'never'`.
+
 Custom CSS cannot run JavaScript, so load it with one of:
 
 - the **JavaScript Injector** plugin: paste the content of `jelflix-search.js`, or

@@ -25,9 +25,10 @@ body{margin:0}
   <div class="itemsContainer" id="results"></div>
 </div>
 <script>
+if(location.search.includes("tv"))document.documentElement.classList.add("layout-tv");
 const titles=['Nebelküste','Nebelwald','Stahlstadt','Das Archiv','Kalter Fluss','Nachtzug','Orbit 9','Wüstenfeuer','Die Brücke','Polarlicht','Nebelhorn','Echo'];
 const grads=['#c31432,#240b36','#0f2027,#2c5364','#f12711,#f5af19','#355c7d,#c06c84','#134e5e,#71b280','#41295a,#2f0743'];
-const card=(t,i)=>`<div class="card"><div class="cardBox"><div class="cardScalable"><div class="cardPadder"></div><div class="cardImageContainer" style="background:linear-gradient(135deg,${grads[i%grads.length]})">${t}</div></div></div></div>`;
+const card=(t,i)=>`<div class="card" tabindex="0"><div class="cardBox"><div class="cardScalable"><div class="cardPadder"></div><div class="cardImageContainer" style="background:linear-gradient(135deg,${grads[i%grads.length]})">${t}</div></div></div></div>`;
 document.getElementById('all').innerHTML=titles.map(card).join('');
 const native=document.getElementById('nativeSearch'), results=document.getElementById('results');
 const render=()=>{const q=native.value.toLowerCase();results.innerHTML=q?titles.filter(t=>t.toLowerCase().includes(q)).map(card).join(''):'';};
