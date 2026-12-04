@@ -375,3 +375,63 @@ a:hover, .button-link:hover { color: var(--jf-text-muted); }
   #loginPage .manualLoginForm,
   #loginPage .visualLoginForm { padding: 2em 1.5em; }
 }
+
+/* ---------- Animations ---------- */
+@keyframes jf-fade-in { from { opacity: 0; } }
+@keyframes jf-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes jf-ken-burns { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+/* Page switch: soft fade (Jellyfin removes .hide when a page is shown) */
+.page:not(.hide) { animation: jf-fade-in .35s ease-out; }
+
+/* Rows: cards slide in one after another. "backwards" so the hover transform still works afterwards */
+.itemsContainer > .card { animation: jf-rise .45s ease-out backwards; }
+.itemsContainer > .card:nth-child(2) { animation-delay: .04s; }
+.itemsContainer > .card:nth-child(3) { animation-delay: .08s; }
+.itemsContainer > .card:nth-child(4) { animation-delay: .12s; }
+.itemsContainer > .card:nth-child(5) { animation-delay: .16s; }
+.itemsContainer > .card:nth-child(6) { animation-delay: .2s; }
+.itemsContainer > .card:nth-child(7) { animation-delay: .24s; }
+.itemsContainer > .card:nth-child(n+8) { animation-delay: .28s; }
+
+/* Hover zoom starts after a short pause, like on Netflix */
+@media (hover: hover) {
+  .card:hover { transition-delay: .15s, 0s; }
+}
+
+/* Detail page: slow zoom on the backdrop, title and buttons rise in */
+.itemBackdrop,
+#itemBackdrop { animation: jf-ken-burns 25s ease-in-out infinite alternate; }
+
+.detailPagePrimaryContainer .itemName,
+.detailPagePrimaryContainer .itemMiscInfo,
+.detailPagePrimaryContainer .mainDetailButtons,
+.detailPageContent .overview-text {
+  animation: jf-rise .6s ease-out backwards;
+}
+.detailPagePrimaryContainer .itemMiscInfo { animation-delay: .1s; }
+.detailPagePrimaryContainer .mainDetailButtons { animation-delay: .2s; }
+.detailPageContent .overview-text { animation-delay: .3s; }
+
+/* Smooth color changes on buttons, tabs and menu */
+.emby-button,
+.raised,
+.detailButton,
+.navMenuOption,
+.listItem { transition: background-color .2s, color .2s, transform .15s; }
+
+.raised:active,
+.detailButton:active { transform: scale(.96); }
+
+/* Dialogs pop in */
+.dialog.opened,
+.actionSheet { animation: jf-rise .25s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
