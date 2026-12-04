@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Jelflix mock</title>
+<style>
+/* minimal stand-in for Jellyfin's layout and hash router */
+body{margin:0}
+.skinHeader{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;gap:2em;padding:0 3.3%;z-index:100;color:#fff}
+.pageTitle{font-size:1.6em;color:#e50914;margin:0}
+.headerTabs{display:flex;gap:1.2em;flex:1}.emby-tab-button{background:none;border:0;padding:.5em 0;font-size:1em}
+.headerSearchButton{background:none;border:0;color:#fff}
+.page{padding:90px 3.3% 0}.hide{display:none}
+.itemsContainer{display:flex;flex-wrap:wrap;gap:1.4em .5em}
+.card{flex:0 0 15.5%}
+.cardScalable{position:relative;overflow:hidden}.cardPadder{padding-bottom:56.25%}
+.cardImageContainer{position:absolute;inset:0;display:flex;align-items:flex-end;padding:.6em;font-weight:700;color:#fff;text-shadow:0 1px 4px #000}
+</style>
+<link rel="stylesheet" href="../jelflix.css">
+</head><body>
+<div class="skinHeader"><h3 class="pageTitle">JELFLIX</h3>
+  <div class="headerTabs"><button class="emby-tab-button emby-tab-button-active">Start</button><button class="emby-tab-button">Filme</button><button class="emby-tab-button">Serien</button></div>
+  <button class="headerSearchButton">search</button>
+</div>
+<div class="page" id="home"><h2 class="sectionTitle">Beliebt</h2><div class="itemsContainer" id="all"></div></div>
+<div class="page hide" id="searchPage">
+  <div class="searchFields"><input type="search" id="nativeSearch"></div>
+  <div class="itemsContainer" id="results"></div>
+</div>
+<script>
+const titles=['Nebelküste','Nebelwald','Stahlstadt','Das Archiv','Kalter Fluss','Nachtzug','Orbit 9','Wüstenfeuer','Die Brücke','Polarlicht','Nebelhorn','Echo'];
+const grads=['#c31432,#240b36','#0f2027,#2c5364','#f12711,#f5af19','#355c7d,#c06c84','#134e5e,#71b280','#41295a,#2f0743'];
+const card=(t,i)=>`<div class="card"><div class="cardBox"><div class="cardScalable"><div class="cardPadder"></div><div class="cardImageContainer" style="background:linear-gradient(135deg,${grads[i%grads.length]})">${t}</div></div></div></div>`;
+document.getElementById('all').innerHTML=titles.map(card).join('');
+const native=document.getElementById('nativeSearch'), results=document.getElementById('results');
+const render=()=>{const q=native.value.toLowerCase();results.innerHTML=q?titles.filter(t=>t.toLowerCase().includes(q)).map(card).join(''):'';};
+native.addEventListener('input',render);
+function route(){
+  const s=location.hash.startsWith('#/search');
+  document.getElementById('home').classList.toggle('hide',s);
+  const sp=document.getElementById('searchPage');
+  if(s&&sp.classList.contains('hide')){native.value=new URLSearchParams(location.hash.split('?')[1]).get('query')||'';render();}
+  sp.classList.toggle('hide',!s);
+}
+addEventListener('hashchange',route);route();
+</script>
+<script src="../jelflix-search.js"></script>
+</body></html>

@@ -17,6 +17,19 @@ Dark `#141414` background, red accents, hover zoom on posters, large backdrop wi
 3. Save, then reload the browser (Ctrl+F5).
 4. User settings: **Display → Theme → Dark**.
 
+## Netflix-style search (optional)
+
+`jelflix-search.js` replaces the header magnifier with an expanding search box. Results show while you type; clearing the box returns to the previous page; Escape closes it.
+
+Custom CSS cannot run JavaScript, so load it with one of:
+
+- the **JavaScript Injector** plugin: paste the content of `jelflix-search.js`, or
+- a `<script src="jelflix-search.js"></script>` in jellyfin-web's `index.html` (overwritten on updates).
+
+Placeholder text and delay: `PLACEHOLDER` and `DEBOUNCE_MS` at the top of the file.
+
+Test against a mock page: `node test/search.test.js` (needs Playwright).
+
 ## Customize
 
 Change the colors in the `:root` block at the top of `jelflix.css`, e.g. `--jf-red`.
