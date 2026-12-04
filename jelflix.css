@@ -1,0 +1,377 @@
+/*
+ * Jelflix – a Netflix-style theme for Jellyfin Web (10.9 / 10.10)
+ * Use together with the built-in "Dark" display theme.
+ * Install: Dashboard > General > Custom CSS code, paste this file
+ * (or an @import url(...) pointing to it).
+ */
+
+:root {
+  --jf-bg: #141414;
+  --jf-bg-elevated: #181818;
+  --jf-bg-input: #333;
+  --jf-red: #e50914;
+  --jf-red-hover: #f6121d;
+  --jf-text: #fff;
+  --jf-text-muted: #b3b3b3;
+  --jf-radius: 4px;
+  --jf-font: "Netflix Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html,
+body,
+.backgroundContainer,
+.mainAnimatedPage,
+.page,
+.skinBody {
+  background-color: var(--jf-bg) !important;
+  font-family: var(--jf-font) !important;
+  color: var(--jf-text);
+}
+
+::selection { background: var(--jf-red); color: #fff; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #4d4d4d; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #6d6d6d; }
+* { scrollbar-color: #4d4d4d transparent; }
+
+a, .button-link { color: var(--jf-text); }
+a:hover, .button-link:hover { color: var(--jf-text-muted); }
+
+/* ---------- Header ---------- */
+.skinHeader,
+.skinHeader.semiTransparent,
+.skinHeader-withBackground {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .8) 10%, transparent) !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.skinHeader.noHeaderRight,
+.skinHeader-blurred {
+  background: var(--jf-bg) !important;
+}
+
+.pageTitle,
+.pageTitleWithLogo {
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.headerTabs .emby-tab-button {
+  color: #e5e5e5;
+  font-weight: 400;
+  text-transform: none;
+  transition: color .2s;
+}
+
+.headerTabs .emby-tab-button:hover { color: var(--jf-text-muted); }
+
+.headerTabs .emby-tab-button-active,
+.emby-tab-button-active {
+  color: #fff !important;
+  font-weight: 700;
+  border-bottom: 2px solid var(--jf-red) !important;
+}
+
+/* ---------- Side menu ---------- */
+.mainDrawer,
+.mainDrawer-scrollContainer {
+  background: #0b0b0b !important;
+}
+
+.navMenuOption {
+  border-radius: 0;
+  border-left: 3px solid transparent;
+}
+
+.navMenuOption:hover { background: rgba(255, 255, 255, .08) !important; }
+
+.navMenuOption-selected {
+  background: transparent !important;
+  border-left-color: var(--jf-red);
+  color: #fff !important;
+  font-weight: 700;
+}
+
+.navMenuOption-selected .navMenuOptionIcon { color: var(--jf-red) !important; }
+
+/* ---------- Section rows ---------- */
+.sectionTitle,
+.sectionTitle-cards {
+  font-size: 1.4em !important;
+  font-weight: 700 !important;
+  color: #e5e5e5 !important;
+  margin-bottom: .4em !important;
+}
+
+.sectionTitleContainer a.sectionTitleTextButton:hover .sectionTitle { color: #fff !important; }
+
+.verticalSection { margin-bottom: 1.5em; }
+
+/* Keep room for the hover zoom so it is not clipped */
+.emby-scroller,
+.itemsContainer.scrollSlider {
+  padding-top: 1.2em;
+  padding-bottom: 1.2em;
+  overflow-y: visible;
+}
+
+/* ---------- Cards ---------- */
+.cardBox,
+.cardScalable,
+.cardImageContainer,
+.cardContent,
+.cardPadder {
+  border-radius: var(--jf-radius) !important;
+}
+
+.cardBox {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.card {
+  transition: transform .3s ease, z-index 0s .3s;
+  z-index: 1;
+}
+
+@media (hover: hover) {
+  .card:hover,
+  .card:focus-within {
+    transform: scale(1.08);
+    z-index: 10;
+    transition: transform .3s ease, z-index 0s;
+  }
+
+  .card:hover .cardScalable {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card:hover,
+  .card:focus-within {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Remove the default focus/hover border, keep a visible focus ring */
+.card:focus .cardBox,
+.card.show-focus:focus .cardBox,
+.cardBox-focustransform {
+  border: none !important;
+}
+
+.card:focus-visible .cardScalable {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.cardText { color: #e5e5e5; }
+.cardText-secondary { color: var(--jf-text-muted) !important; }
+
+.cardOverlayContainer {
+  background: linear-gradient(to top, rgba(0, 0, 0, .7), transparent 60%) !important;
+  border-radius: var(--jf-radius);
+}
+
+/* Progress bar on "Continue watching" */
+.itemProgressBar {
+  background: #4d4d4d !important;
+  height: 3px !important;
+}
+
+.itemProgressBarForeground { background-color: var(--jf-red) !important; }
+
+/* Played / count indicators */
+.playedIndicator,
+.countIndicator,
+.indicator {
+  background: var(--jf-red) !important;
+  color: #fff !important;
+}
+
+/* ---------- Buttons ---------- */
+.button-submit,
+.raised.button-submit,
+.emby-button.button-submit {
+  background: var(--jf-red) !important;
+  color: #fff !important;
+  border-radius: var(--jf-radius) !important;
+  font-weight: 700;
+}
+
+.button-submit:hover,
+.raised.button-submit:hover {
+  background: var(--jf-red-hover) !important;
+}
+
+.raised:not(.button-submit) {
+  background: rgba(109, 109, 117, .4) !important;
+  color: #fff !important;
+  border-radius: var(--jf-radius) !important;
+}
+
+.raised:not(.button-submit):hover { background: rgba(109, 109, 117, .6) !important; }
+
+/* Play button on detail page: white like the "Play" button */
+.detailButton.btnPlay,
+.mainDetailButtons .btnPlay {
+  background: #fff !important;
+  color: #000 !important;
+  border-radius: var(--jf-radius) !important;
+}
+
+.detailButton.btnPlay:hover { background: rgba(255, 255, 255, .75) !important; }
+
+.detailButton:not(.btnPlay) {
+  background: rgba(109, 109, 117, .4);
+  border-radius: 50%;
+}
+
+/* ---------- Detail page ---------- */
+.itemBackdrop,
+#itemBackdrop {
+  height: 70vh !important;
+  background-size: cover;
+  background-position: center top;
+}
+
+.itemBackdrop::after,
+#itemBackdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, var(--jf-bg) 0%, transparent 45%),
+    linear-gradient(to right, rgba(0, 0, 0, .75) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.detailPagePrimaryContainer,
+.detailRibbon {
+  background: transparent !important;
+}
+
+.itemName,
+.parentNameLast {
+  font-weight: 800 !important;
+  letter-spacing: -.01em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .6);
+}
+
+.itemMiscInfo,
+.itemMiscInfo-primary { color: var(--jf-text-muted); }
+
+.starRatingContainer .material-icons,
+.starIcon { color: #46d369 !important; }
+
+.overview-text,
+.itemOverview { color: #e5e5e5; line-height: 1.5; }
+
+.detailImageContainer .card { pointer-events: none; }
+
+/* Episodes list like the Netflix episode picker */
+.listItem {
+  border-radius: var(--jf-radius);
+  border-bottom: 1px solid #404040;
+}
+
+.listItem:hover,
+.listItem:focus { background: #333 !important; }
+
+/* ---------- Inputs ---------- */
+.emby-input,
+.emby-textarea,
+.emby-select,
+.emby-select-withcolor {
+  background: var(--jf-bg-input) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--jf-radius) !important;
+  color: #fff !important;
+}
+
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select:focus {
+  border-color: #fff !important;
+  outline: none;
+}
+
+.emby-checkbox:checked + span + .checkboxOutline,
+.emby-checkbox:checked + .checkboxOutline {
+  background-color: var(--jf-red) !important;
+  border-color: var(--jf-red) !important;
+}
+
+.emby-toggle:checked { background: var(--jf-red) !important; }
+
+/* ---------- Dialogs & menus ---------- */
+.dialog,
+.actionSheet,
+.actionSheetContent,
+.formDialogHeader,
+.formDialogFooter {
+  background: var(--jf-bg-elevated) !important;
+  border-radius: var(--jf-radius);
+}
+
+.actionSheetMenuItem:hover { background: #333 !important; }
+
+.toast {
+  background: #fff !important;
+  color: #000 !important;
+  border-radius: var(--jf-radius);
+}
+
+/* ---------- Login ---------- */
+#loginPage {
+  background:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, .3), rgba(0, 0, 0, .9)),
+    var(--jf-bg) !important;
+}
+
+#loginPage .manualLoginForm,
+#loginPage .visualLoginForm {
+  background: rgba(0, 0, 0, .75);
+  padding: 3em 4em;
+  border-radius: var(--jf-radius);
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+/* ---------- Video player ---------- */
+.videoOsdBottom { background: linear-gradient(to top, rgba(0, 0, 0, .85), transparent) !important; }
+.osdHeader { background: linear-gradient(to bottom, rgba(0, 0, 0, .85), transparent) !important; }
+
+.mdl-slider-background-lower,
+.mdl-slider::-webkit-slider-thumb {
+  background: var(--jf-red) !important;
+}
+
+.mdl-slider::-moz-range-thumb { background: var(--jf-red) !important; }
+.mdl-slider::-moz-range-progress { background: var(--jf-red) !important; }
+
+.sliderBubble {
+  background: var(--jf-bg-elevated) !important;
+  border-radius: var(--jf-radius);
+}
+
+/* Progress/loading spinner */
+.mdl-spinner__layer { border-color: var(--jf-red) !important; }
+.mdlSpinnerActive .mdl-spinner__circle { border-color: var(--jf-red) !important; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 50em) {
+  .itemBackdrop,
+  #itemBackdrop { height: 45vh !important; }
+
+  #loginPage .manualLoginForm,
+  #loginPage .visualLoginForm { padding: 2em 1.5em; }
+}
