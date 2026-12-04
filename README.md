@@ -32,6 +32,28 @@ Placeholder text and delay: `PLACEHOLDER` and `DEBOUNCE_MS` at the top of the fi
 
 Test against a mock page: `node test/search.test.js` (needs Playwright).
 
+## What CSS can do, and what needs plugins
+
+Jellyfin's Custom CSS cannot run JavaScript. The theme covers everything that works with CSS alone:
+
+- page fade, cards sliding in row by row, hover zoom with a short delay
+- slow zoom on the detail backdrop, title and buttons rising in
+- button press feedback, dialogs popping in
+- all animations off when the OS asks for reduced motion
+
+These Netflix features need JavaScript, so they need a plugin:
+
+| Feature | Plugin |
+|---|---|
+| Netflix-style search, TV on-screen keyboard | **JavaScript Injector** + `jelflix-search.js` (this repo) |
+| Rotating hero banner on the home page | **Media Bar** |
+| Trailer autoplay on poster hover | **JavaScript Injector** + own script (not included) |
+| Card expanding into an info panel on hover | **JavaScript Injector** + own script (not included) |
+
+Plugin names are from memory and not verified. Before installing, check that the plugin still exists and supports your Jellyfin version.
+
+TV apps (LG webOS, Samsung Tizen, Android TV) only get the CSS and JavaScript if they load the server's web interface and the plugin injects into it there.
+
 ## Customize
 
 Change the colors in the `:root` block at the top of `jelflix.css`, e.g. `--jf-red`.
